@@ -1,5 +1,6 @@
 # Family Habit Tracker
-
+> **New:** AI habit coach (menu option 7). See [README_AI_COACH.md](README_AI_COACH.md).
+> 
 A backend for tracking family habits, built with **object-oriented and
 functional programming in Python**. Three predefined users (Mother,
 Father, Child) can define habits, check them off periodically, and
