@@ -8,6 +8,7 @@ the functional analytics module, and prints results.
 
 from datetime import date, datetime, timedelta
 
+import ai_coach
 import analytics
 from habit import Habit, DAILY, WEEKLY
 
@@ -35,6 +36,7 @@ class CLI:
             "4": self.menu_list,
             "5": self.menu_analyse,
             "6": self.menu_progress,
+            "7": self.menu_ai_coach,
         }
         print("\nWelcome to the Family Habit Tracker!")
         while True:
@@ -58,6 +60,7 @@ class CLI:
         print("[4] List habits")
         print("[5] Analyse habits")
         print("[6] Show progress")
+        print("[7] Ask the AI coach")
         print("[0] Exit")
 
     # ------------------------------------------------------------------
@@ -131,6 +134,16 @@ class CLI:
                 print(f"  - {habit.name}: {breaks} missed periods")
         else:
             print("No missed periods in the last 30 days. Great job!")
+
+    def menu_ai_coach(self):
+        """Summarise all habits and print advice from the AI coach."""
+        habits = self.db.load_habits()
+        if not habits:
+            print("No habits yet. Create one first!")
+            return
+        summary = ai_coach.build_summary(habits)
+        print("\nAsking the AI coach...")
+        print(ai_coach.ask_coach(summary))
 
     def menu_progress(self):
         """Show the current and longest streak for one habit."""

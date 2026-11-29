@@ -153,6 +153,8 @@ class Habit:
         step = self._period_length()
         if today is None:
             today = date.today()
+        # Periods before the habit existed cannot be missed.
+        since = max(since, self.created_at.date())
         if self.periodicity == WEEKLY:
             cursor = since - timedelta(days=since.weekday())
         else:
