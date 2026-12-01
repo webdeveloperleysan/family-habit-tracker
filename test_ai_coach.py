@@ -103,6 +103,13 @@ class TestAskCoach(unittest.TestCase):
         finally:
             ai_coach._default_client = original
 
+    def test_token_limit_gives_clear_message(self):
+        client = FakeClient()
+        client.create = lambda **kw: SimpleNamespace(
+            content=[SimpleNamespace(type="thinking", thinking="...")],
+            stop_reason="max_tokens")
+        self.assertIn("ran out of tokens", ai_coach.ask_coach("summary", client))
+
 
 if __name__ == "__main__":
     unittest.main()

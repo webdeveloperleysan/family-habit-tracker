@@ -16,7 +16,7 @@ from datetime import date, timedelta
 import analytics
 
 MODEL = "claude-haiku-5-5"
-MAX_TOKENS = 400
+MAX_TOKENS = 1500  # room for the model's thinking plus the answer
 
 SYSTEM_PROMPT = (
     "You are a friendly family habit coach. You receive a summary of a "
@@ -89,4 +89,9 @@ def ask_coach(summary, client=None):
         return f"AI coach could not answer right now ({type(error).__name__})."
 
     texts = [block.text for block in response.content if getattr(block, "type", "") == "text"]
-    return "\n".join(texts).strip() or "AI coach returned an empty answer."
+    answer = "\n".join(texts).strip()
+    if answer:
+        return answer
+    if getattr(response, "stop_reason", None) == "max_tokens":
+        return "AI coach ran out of tokens before answering (increase MAX_TOKENS)."
+    return "AI coach returned an empty answer."

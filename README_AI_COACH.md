@@ -31,3 +31,13 @@ The missed-period count included days **before a habit was created**, so new hab
 ### Limits observed
 - The model can phrase numbers loosely; the prompt tells it to use only the given data.
 - Answers vary between runs, so the tests check the request and error handling, not the wording.
+
+### Limits observed (3 runs on the same data)
+- Formatting rules are ignored: all answers used Markdown bold (`**...**`) despite "plain text" in the prompt.
+- Instructions are followed inconsistently: "praise one habit" was respected in 1 of 3 runs.
+- Answers vary: the third run picked a different habit to improve, so tests check the request
+  and error handling, not the wording.
+- One run stated that every habit is currently broken. I verified this against the app's own
+  analysis (option 5): it was correct, as the test data has no completions in the last 30 days.
+- With a 400-token limit the model sometimes spent all tokens on thinking and returned no text.
+  I found this via `stop_reason` and content blocks, raised the limit and added a test.
